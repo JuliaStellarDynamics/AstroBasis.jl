@@ -25,11 +25,15 @@ export getparameters
 include("Basisdoc.jl")
 export getUln,getDln,tabUl!,tabDl!
 
-# bring in the Clutton-Brock (1973) spherical basis
+# bring in the Zhao (1996) family of spherical bases
+include("Zhao.jl")
+export ZhaoBasis
+
+# bring in the Clutton-Brock (1973) spherical basis (Zhao family, α = 1/2)
 include("CB73.jl")
 export CB73Basis
 
-# bring in the Hernquist & Ostriker (1992) disc basis
+# bring in the Hernquist & Ostriker (1992) spherical basis (Zhao family, α = 1)
 include("Hernquist.jl")
 export HernquistBasis
 

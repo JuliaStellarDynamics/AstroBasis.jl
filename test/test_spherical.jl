@@ -1,6 +1,5 @@
 @testset "sphericalbases" begin
     @testset "CB73" begin
-        # @FIXME tabDl! disagrees with getDln for n ≥ 2
         test_common_interface(CB73Basis(; generic...); dimension=3, name="CB73",
                               rmap=tanmap, weight=sphericalweight)
 
@@ -27,10 +26,8 @@
     end
 
     @testset "Hernquist" begin
-        # @FIXME tabDl! disagrees with getDln for n ≥ 2
-        # @FIXME the elements are not biorthogonal (n, n+2 couplings)
         test_common_interface(HernquistBasis(; generic...); dimension=3, name="Hernquist",
-                              rmap=tan2map, weight=sphericalweight, brokenortho=true)
+                              rmap=tan2map, weight=sphericalweight)
 
         @testset "specific" begin
             # Gegenbauer polynomial (non)recursions
@@ -38,8 +35,8 @@
             @test AstroBasis._ClnHernquist(1.0,1,1.0) == 2.0
             # regression values
             basis = HernquistBasis(lmax=ltest,nradial=nradial,G=G, rb=rb)
-            @test getDln(basis,ltest,nradial-1,rb) ≈ 1.552003244163087 atol=1e-6
-            @test getUln(basis,ltest,nradial-1,rb) ≈ -0.8668021315929388 atol=1e-6
+            @test getDln(basis,ltest,nradial-1,rb) ≈ 0.8173582220160802 atol=1e-6
+            @test getUln(basis,ltest,nradial-1,rb) ≈ -0.45649894855767686 atol=1e-6
             tabUl!(basis,0,rb)
             @test basis.tabUl[2] == 0
             tabDl!(basis,0,rb)

@@ -4,10 +4,11 @@
 ---
 ## Basis functions
 
-`AstroBasis` currently offers four different types of bases.
+`AstroBasis` currently offers the following bases.
 ### 3d (Spherical)
-1. Clutton-Brock (1973), which is a match to the Plummer (1911) profile.
-2. Hernquist & Ostriker (1992), which is a match to the Hernquist (1990) profile.
+1. The Zhao (1996) family, indexed by a shape parameter α, which includes:
+    - Clutton-Brock (1973) (α = 1/2), which is a match to the Plummer (1911) profile.
+    - Hernquist & Ostriker (1992) (α = 1), which is a match to the Hernquist (1990) profile.
 
 ### 2d (Razor-Thin Discs)
 1. Clutton-Brock (1972), which is a 2d match to a Plummer profile.
@@ -16,6 +17,15 @@
 --
 
 ## Spherical bases
+
+### Zhao (1996) family
+All the spherical bases are members of the Zhao (1996) family, which share a single
+implementation. `ZhaoBasis` gives access to any member of the family; `CB73Basis` and
+`HernquistBasis` are its α = 1/2 and α = 1 members.
+
+```@docs
+AstroBasis.ZhaoBasis
+```
 
 ### Clutton-Brock (1973)
 ```@docs
