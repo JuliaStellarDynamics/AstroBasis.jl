@@ -4,9 +4,6 @@ Radial basis elements from Clutton-Brock (1973)
 Member α = 1/2 of the Zhao (1996) family: see src/Zhao.jl for the implementation.
 """
 
-# set the data path for the (optional) pre-computed basis prefactors
-data_path_cb73() = abspath(joinpath(@__DIR__, "tables", "data_CB73_lmax_50_nmax_200.h5"))
-
 
 """
     CB73Basis <: AbstractZhaoBasis
@@ -54,7 +51,7 @@ end
 
 
 """
-    CB73Basis([name, lmax, nradial, G, rb, filename])
+    CB73Basis([name, lmax, nradial, G, rb])
 
 Create a CB73Basis structure and fill prefactors.
 
@@ -64,9 +61,6 @@ Create a CB73Basis structure and fill prefactors.
 - `nradial::Int64=1`: Number of radial basis elements (≥ 1).
 - `G::Float64=1.0`: Gravitational constant.
 - `rb::Float64=1.0`: Radial extension.
-- `filename::String=""`: If empty, the prefactors are computed analytically. Otherwise, path
-  to a file of pre-computed prefactors (e.g. `AstroBasis.data_path_cb73()`, limited to
-  `lmax ≤ 50` and `nradial ≤ 200`).
 
 # Example
 ```julia
@@ -79,10 +73,9 @@ custom_basis = CB73Basis(name="CustomBasis", lmax=10, nradial=5, G=2.0, rb=2.0)
 """
 function CB73Basis(;name::String="CB73",
                     lmax::Int64=0, nradial::Int64=1,
-                    G::Float64=1., rb::Float64=1.,
-                    filename::String="")
+                    G::Float64=1., rb::Float64=1.)
 
-    tabPrefU, tabPrefD = _ZhaoPrefactors(0.5, lmax, nradial, G, rb, filename)
+    tabPrefU, tabPrefD = _ZhaoPrefactors(0.5, lmax, nradial, G, rb)
 
     return CB73Basis(name,
                      lmax, nradial,

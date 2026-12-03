@@ -169,34 +169,6 @@ function _ZhaoPrefactors(alpha::Float64, lmax::Int64, nradial::Int64, G::Float64
     return tabPrefU, tabPrefD
 end
 
-"""
-    _ReadZhaoPrefactors(filename, lmax, nradial, G, rb)
-
-Tables `(tabPrefU, tabPrefD)` of the dimensional prefactors, from a file of pre-computed
-dimensionless prefactors (datasets `tab_alphalnp` and `tab_betalnp`, indexed `[l+1, n+1]`).
-"""
-function _ReadZhaoPrefactors(filename::String, lmax::Int64, nradial::Int64, G::Float64, rb::Float64)
-
-    tabα = h5read(filename, "tab_alphalnp")
-    tabβ = h5read(filename, "tab_betalnp")
-
-    dimU = sqrt(G/rb)               # Potential basis element dimensional prefactor
-    dimD = 1.0/(sqrt(G)*rb^(5/2))   # Density basis element dimensional prefactor
-
-    return dimU .* tabα[1:lmax+1, 1:nradial], dimD .* tabβ[1:lmax+1, 1:nradial]
-end
-
-"""
-    _ZhaoPrefactors(alpha, lmax, nradial, G, rb, filename)
-
-Prefactors computed analytically if `filename` is empty, read from `filename` otherwise.
-"""
-function _ZhaoPrefactors(alpha::Float64, lmax::Int64, nradial::Int64, G::Float64, rb::Float64,
-                         filename::String)
-    return isempty(filename) ? _ZhaoPrefactors(alpha, lmax, nradial, G, rb) :
-                               _ReadZhaoPrefactors(filename, lmax, nradial, G, rb)
-end
-
 
 ##################################################
 # Radial functions

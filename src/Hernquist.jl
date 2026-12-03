@@ -4,9 +4,6 @@ Radial basis elements from Hernquist & Ostriker (1992)
 Member α = 1 of the Zhao (1996) family: see src/Zhao.jl for the implementation.
 """
 
-# set the data path for the (optional) pre-computed basis prefactors
-data_path_hernquist() = abspath(joinpath(@__DIR__, "tables", "data_HO92_lmax_50_nmax_200.h5"))
-
 
 """
     HernquistBasis <: AbstractZhaoBasis
@@ -54,7 +51,7 @@ end
 
 
 """
-    HernquistBasis([name, lmax, nradial, G, rb, filename])
+    HernquistBasis([name, lmax, nradial, G, rb])
 
 Create a HernquistBasis structure and fill prefactors.
 
@@ -64,9 +61,6 @@ Create a HernquistBasis structure and fill prefactors.
 - `nradial::Int64=1`: Number of radial basis elements (≥ 1).
 - `G::Float64=1.0`: Gravitational constant.
 - `rb::Float64=1.0`: Radial extension.
-- `filename::String=""`: If empty, the prefactors are computed analytically. Otherwise, path
-  to a file of pre-computed prefactors (e.g. `AstroBasis.data_path_hernquist()`, limited to
-  `lmax ≤ 50` and `nradial ≤ 200`).
 
 # Example
 ```julia
@@ -79,10 +73,9 @@ custom_basis = HernquistBasis(name="CustomBasis", lmax=10, nradial=5, G=2.0, rb=
 """
 function HernquistBasis(;name::String="Hernquist",
                          lmax::Int64=0, nradial::Int64=1,
-                         G::Float64=1., rb::Float64=1.,
-                         filename::String="")
+                         G::Float64=1., rb::Float64=1.)
 
-    tabPrefU, tabPrefD = _ZhaoPrefactors(1.0, lmax, nradial, G, rb, filename)
+    tabPrefU, tabPrefD = _ZhaoPrefactors(1.0, lmax, nradial, G, rb)
 
     return HernquistBasis(name,
                           lmax, nradial,
