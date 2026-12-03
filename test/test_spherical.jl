@@ -2,7 +2,7 @@
     @testset "CB73" begin
         # @FIXME tabDl! disagrees with getDln for n ≥ 2
         test_common_interface(CB73Basis(; generic...); dimension=3, name="CB73",
-                              rmap=tanmap, weight=sphericalweight, brokentabD=true)
+                              rmap=tanmap, weight=sphericalweight)
 
         @testset "specific" begin
             # Gegenbauer polynomial (non)recursions
