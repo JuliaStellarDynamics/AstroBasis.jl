@@ -11,7 +11,7 @@
 
 ### 2d (Razor-Thin Discs)
 1. Clutton-Brock (1972), which is a 2d match to a Plummer profile.
-2. Kalnajs (1976), which is a spiral basis.
+2. Kalnajs (1976), which is a spiral basis with a finite radial extension.
 
 --
 
@@ -36,6 +36,11 @@ AstroBasis.CB72Basis
 ```
 
 ### Kalnajs (1976)
+The basis elements are evaluated in a numerically stable way, and are accurate at
+all radial orders. The density elements vanish beyond the basis radius `rb`; by
+default (`exterior=1`) the potential elements are also computed there. Use
+`exterior=0` to set them to zero beyond `rb` instead.
+
 ```@docs
 AstroBasis.K76Basis
 ```
