@@ -31,7 +31,7 @@ function WriteParameters(file::HDF5.File,
 end
 
 """
-    GetParameters(basis)
+    getparameters(basis)
 
 Returns all the basis parameters in a dictionary. The dictionary includes only the fields
 that are of type `String` or `Number`, ignoring arrays and other types.
@@ -62,7 +62,7 @@ end
 basis_instance = ExampleBasis("Example", 10, 5, 1.0, 1.0, rand(10, 5), rand(10, 5), rand(10), rand(10))
 
 # Getting parameters
-params = GetParameters(basis_instance)
+params = getparameters(basis_instance)
 println(params)
 """
 function getparameters(basis::AB) where {AB <: AbstractAstroBasis}

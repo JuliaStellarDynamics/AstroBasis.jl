@@ -19,7 +19,7 @@
     @testset "Kalnajs76" begin
         # the density vanishes beyond rb: the biorthonormality integral is over [0, rb]
         test_common_interface(K76Basis(; generic...); dimension=2, name="K76",
-                              rmap=compactmap, weight=discweight)
+                              rmap=compactmap, weight=discweight, densitysupport=generic.rb)
 
         @testset "specific" begin
             # regression values
