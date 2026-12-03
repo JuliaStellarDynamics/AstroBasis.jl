@@ -274,7 +274,7 @@ function tabDlnpHernquist!(l::Int64,r::Float64,
     tabDlnp[2] = tabPrefHernquist_Dlnp[l+1,2]*valR*v1 # Filling in the value for np=2. ATTENTION, l starts at l=0
 
     for np=2:nmax-1 # Loop over remaining the radial indices
-        v = (2.0*(np+α-1.0)*rho*v1 - (np+2.0*α-1.0)*v0)/(np) # Applying the recurrence
+        v = (2.0*(np+α-1.0)*rho*v1 - (np+2.0*α-2.0)*v0)/(np) # Applying the recurrence
         v0, v1 = v1, v # Updating the temporary variables
         tabDlnp[np+1] = tabPrefHernquist_Dlnp[l+1,np+1]*valR*v # Filling in the value for np. ATTENTION, l starts at l=0
     end

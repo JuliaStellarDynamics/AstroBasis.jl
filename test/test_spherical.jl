@@ -30,7 +30,7 @@
         # @FIXME tabDl! disagrees with getDln for n ≥ 2
         # @FIXME the elements are not biorthogonal (n, n+2 couplings)
         test_common_interface(HernquistBasis(; generic...); dimension=3, name="Hernquist",
-                              rmap=tan2map, weight=sphericalweight, brokentabD=true, brokenortho=true)
+                              rmap=tan2map, weight=sphericalweight, brokenortho=true)
 
         @testset "specific" begin
             # Gegenbauer polynomial (non)recursions
