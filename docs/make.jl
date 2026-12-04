@@ -1,6 +1,3 @@
-# Adding the package src to the load path
-push!(LOAD_PATH,"../src/")
-
 using Documenter, AstroBasis
 
 makedocs(sitename = "AstroBasis.jl",
@@ -12,4 +9,8 @@ makedocs(sitename = "AstroBasis.jl",
                ],
          format = Documenter.HTML(prettyurls=false))
 
-deploydocs(repo="github.com/JuliaStellarDynamics/AstroBasis.jl",devbranch="main")
+# push_preview: pull requests get a preview at previews/PR<number>, removed when the pull
+# request is closed or merged (see .github/workflows/docpreviewcleanup.yml)
+deploydocs(repo="github.com/JuliaStellarDynamics/AstroBasis.jl",
+           devbranch="main",
+           push_preview=true)

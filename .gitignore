@@ -12,3 +12,6 @@ docs/build/
 
 # Bases not yet ready for primetime
 src/EXPeof.jl
+
+# Julia compiled files
+**/Manifest.toml
