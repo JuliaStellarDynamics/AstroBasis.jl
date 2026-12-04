@@ -239,59 +239,7 @@ basis elements (with fast paths, avoiding non-integer powers, for the CB73 and H
 end
 
 
-##################################################
-# Gegenbauer polynomials
-##################################################
-"""
-    _GegenbauerStep(λ, k, ξ, v1, v0)
-
-One step of the upward recurrence of the Gegenbauer polynomials,
-``k C^{\\lambda}_k = 2(k+\\lambda-1)\\xi C^{\\lambda}_{k-1} - (k+2\\lambda-2) C^{\\lambda}_{k-2}``:
-returns ``C^{\\lambda}_k(\\xi)`` given `v1` ``= C^{\\lambda}_{k-1}(\\xi)`` and `v0` ``= C^{\\lambda}_{k-2}(\\xi)``
-(starting from ``C^{\\lambda}_0 = 1`` and ``C^{\\lambda}_1 = 2\\lambda\\xi``).
-
-This is the only implementation of the recurrence: all the basis elements use it.
-"""
-@inline _GegenbauerStep(λ::Float64, k::Int64, ξ::Float64, v1::Float64, v0::Float64) =
-    (2.0*(k + λ - 1.0)*ξ*v1 - (k + 2.0*λ - 2.0)*v0) / k
-
-"""
-    _Gegenbauer(λ, n, ξ)
-
-Gegenbauer polynomial ``C^{\\lambda}_n(\\xi)`` (see `_GegenbauerStep`).
-"""
-function _Gegenbauer(λ::Float64, n::Int64, ξ::Float64)
-    v0 = 1.0                    # n = 0
-    (n == 0) && return v0
-    v1 = 2.0*λ*ξ                # n = 1
-    for k = 2:n
-        v0, v1 = v1, _GegenbauerStep(λ, k, ξ, v1, v0)
-    end
-    return v1
-end
-
-"""
-    _ZhaoTable!(tab, tabPref, l, factor, λ, ξ)
-
-Fills `tab[n+1] = tabPref[l+1,n+1] × factor × C^λ_n(ξ)` for `0 ≤ n ≤ length(tab)-1`,
-in a single pass (Gegenbauer recurrence kept in registers, see `_GegenbauerStep`).
-"""
-function _ZhaoTable!(tab::AbstractVector{Float64}, tabPref::AbstractMatrix{Float64},
-                     l::Int64, factor::Float64, λ::Float64, ξ::Float64)
-    N = length(tab)
-    (N == 0) && return tab
-    checkbounds(tabPref, l+1, N)
-    v0 = 1.0                    # n = 0
-    @inbounds tab[1] = tabPref[l+1,1] * factor
-    (N == 1) && return tab
-    v1 = 2.0*λ*ξ                # n = 1
-    @inbounds tab[2] = tabPref[l+1,2] * factor * v1
-    @inbounds for k = 2:N-1
-        v0, v1 = v1, _GegenbauerStep(λ, k, ξ, v1, v0)
-        tab[k+1] = tabPref[l+1,k+1] * factor * v1
-    end
-    return tab
-end
+# Gegenbauer polynomials: see src/Utils/Gegenbauer.jl
 
 
 ##################################################
@@ -330,8 +278,8 @@ Fills `basis.tabUl` with the potential basis elements ``U^{\\ell}_n(r)``, for
 function tabUl!(basis::AbstractZhaoBasis, l::Int64, r::Float64)
     alpha = zhaoalpha(basis)
     x     = r / basis.rb        # Dimensionless radius
-    _ZhaoTable!(basis.tabUl, basis.tabPrefU, l, _ZhaoPotentialFactor(alpha, l, x),
-                _ZhaoGegenbauerIndex(alpha, l), _ZhaoXi(alpha, x))
+    _GegenbauerTable!(basis.tabUl, view(basis.tabPrefU, l+1, :), _ZhaoPotentialFactor(alpha, l, x),
+                      _ZhaoGegenbauerIndex(alpha, l), _ZhaoXi(alpha, x))
     return nothing
 end
 
@@ -344,7 +292,7 @@ Fills `basis.tabDl` with the density basis elements ``D^{\\ell}_n(r)``, for
 function tabDl!(basis::AbstractZhaoBasis, l::Int64, r::Float64)
     alpha = zhaoalpha(basis)
     x     = r / basis.rb        # Dimensionless radius
-    _ZhaoTable!(basis.tabDl, basis.tabPrefD, l, _ZhaoDensityFactor(alpha, l, x),
-                _ZhaoGegenbauerIndex(alpha, l), _ZhaoXi(alpha, x))
+    _GegenbauerTable!(basis.tabDl, view(basis.tabPrefD, l+1, :), _ZhaoDensityFactor(alpha, l, x),
+                      _ZhaoGegenbauerIndex(alpha, l), _ZhaoXi(alpha, x))
     return nothing
 end

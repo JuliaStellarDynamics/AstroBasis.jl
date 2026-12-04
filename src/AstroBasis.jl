@@ -25,6 +25,9 @@ export getparameters
 include("Basisdoc.jl")
 export getUln,getDln,tabUl!,tabDl!
 
+# Gegenbauer polynomials, shared by the Clutton-Brock (1972) and Zhao (1996) bases
+include("Utils/Gegenbauer.jl")
+
 # bring in the Zhao (1996) family of spherical bases
 include("Zhao.jl")
 export ZhaoBasis
