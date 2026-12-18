@@ -20,6 +20,12 @@ with the Poisson constant (dimensionless ∇² of the potential shape = -K × de
 and the normalisation integral (Gegenbauer orthogonality, after the change of variable ξ)
     I_nℓ = α π 2^(1-4λ) Γ(n+2λ) / (n! (n+λ) Γ(λ)²).
 
+These elements are identical (same sign and normalisation conventions) to Eqs. (A3)-(A5)
+of Tep et al. (2025, ApJ 993, 180, doi:10.3847/1538-4357/ae0478, arXiv:2506.13636),
+with b = rb and w = λ. The constants are related through
+    K_nℓ^(Tep) = K_nℓ / (4π),        N_nℓ^(Tep) = K_nℓ I_nℓ,
+so that α_nℓ = -sqrt(4π / N_nℓ^(Tep)) and β_nℓ = sqrt(4π) K_nℓ^(Tep) / sqrt(N_nℓ^(Tep)).
+
 @WARNING: Index starts at n=0. We therefore define nmax = nradial-1 the maximal
 radial index (as lmax for harmonic index l).
 =#
@@ -67,6 +73,10 @@ D^{\\ell}_n(r) = B^{\\ell}_n \\frac{x^{\\ell-2+1/\\alpha}}{(1+x^{1/\\alpha})^{\\
 with ``C^{\\lambda}_n`` the Gegenbauer polynomials. They are biorthonormal,
 ``\\int_0^\\infty r^2 U^{\\ell}_n D^{\\ell}_{n'} \\mathrm{d}r = -\\delta_{nn'}``,
 and the prefactors ``A^{\\ell}_n``, ``B^{\\ell}_n`` are computed analytically.
+
+These elements are those of Eqs. (A3)-(A5) of
+[Tep et al. (2025)](https://doi.org/10.3847/1538-4357/ae0478), with ``b = r_b`` and
+``w = \\lambda`` (see the documentation for the correspondence of the prefactors).
 
 Particular cases: `alpha = 0.5` is the Clutton-Brock (1973) basis ([`CB73Basis`](@ref))
 and `alpha = 1` the Hernquist & Ostriker (1992) basis ([`HernquistBasis`](@ref)).

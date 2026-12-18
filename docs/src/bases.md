@@ -27,6 +27,28 @@ implementation. `ZhaoBasis` gives access to any member of the family; `CB73Basis
 AstroBasis.ZhaoBasis
 ```
 
+**Correspondence with Tep et al. (2025).** The elements are identical to Eqs. (A3)-(A5) of
+[Tep et al. (2025, ApJ 993, 180)](https://doi.org/10.3847/1538-4357/ae0478)
+([arXiv:2506.13636](https://arxiv.org/abs/2506.13636)), with the same conventions:
+biorthogonality ``\int \mathrm{d}\mathbf{r}\, \psi^{(p)*} \rho^{(q)} = -\delta_{pq}`` and
+Poisson equation ``\nabla^2 \psi^{(p)} = 4\pi G \rho^{(p)}``. Their notations map onto the
+implementation as follows (``K^{\ell}_n`` and ``I^{\ell}_n`` are defined in the header of
+`src/Zhao.jl`).
+
+| | Tep et al. (2025) | Implementation |
+|---|---|---|
+| Scale radius | ``b`` | `rb` |
+| Gegenbauer index | ``w = (2\ell+1)\alpha + 1/2`` (A4a) | ``\lambda = \alpha(2\ell+1) + 1/2`` |
+| Radial variable | ``\xi`` (A4b) | ``\xi`` (same definition) |
+| Poisson constant | ``K^{\ell}_n = \frac{4(n+w)^2-1}{16\pi\alpha^2}`` (A5a) | ``K^{\ell}_n = \frac{(n+\lambda)^2-1/4}{\alpha^2}`` ``= 4\pi \times`` (A5a) |
+| Normalisation | ``N^{\ell}_n`` (A5b) | ``K^{\ell}_n I^{\ell}_n`` |
+| Potential prefactor | ``-\sqrt{G/b}\,\sqrt{4\pi/N^{\ell}_n}`` (A3a) | ``A^{\ell}_n = \sqrt{G/r_b}\,\alpha^{\ell}_n``, ``\alpha^{\ell}_n = -\sqrt{4\pi/(K^{\ell}_n I^{\ell}_n)}`` |
+| Density prefactor | ``\frac{1}{\sqrt{G}\,b^{5/2}}\,\frac{\sqrt{4\pi}\,K^{\ell}_n}{\sqrt{N^{\ell}_n}}`` (A3b) | ``B^{\ell}_n = \beta^{\ell}_n/(\sqrt{G}\,r_b^{5/2})``, ``\beta^{\ell}_n = -K^{\ell}_n \alpha^{\ell}_n/(4\pi)`` |
+
+Their statement that ``\alpha = 1/2`` is the Clutton-Brock (1973) family "with the shift
+``n \to n+1``" refers to the numbering of the original paper: here, as in Tep et al. (2025),
+the radial index starts at ``n = 0`` for all members of the family.
+
 ### Clutton-Brock (1973)
 ```@docs
 CB73Basis
