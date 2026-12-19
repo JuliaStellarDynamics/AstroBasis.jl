@@ -87,10 +87,3 @@ If you use `AstroBasis` in your research, please cite [Petersen et al. (2024), M
     doi = {10.1093/mnras/stae732}
 }
 ```
-
----
-## Authors
-
-Mike Petersen -  [@michael-petersen](https://github.com/michael-petersen) - michael.petersen@roe.ac.uk
-
-Mathieu Roule -  [@MathieuRoule](https://github.com/MathieuRoule) - roule@iap.fr
