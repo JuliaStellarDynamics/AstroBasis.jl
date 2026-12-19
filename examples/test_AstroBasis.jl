@@ -1,8 +1,20 @@
 ########################################
-# Installing the necessary libraries
+# Setting up the environment
 ########################################
 using Pkg
-Pkg.add(["Plots","LaTeXStrings"])
+if isfile(joinpath(@__DIR__, "Project.toml"))
+    # Cloned repository: examples environment, with the local AstroBasis
+    # (see [sources] in examples/Project.toml)
+    Pkg.activate(@__DIR__)
+    VERSION < v"1.11" && Pkg.develop(path=joinpath(@__DIR__, "..")) # [sources] needs Julia ≥ 1.11
+    Pkg.instantiate()
+else
+    # Standalone file (e.g. downloaded with wget): dedicated shared environment
+    # (~/.julia/environments/AstroBasisExamples), AstroBasis from GitHub
+    Pkg.activate("AstroBasisExamples"; shared=true)
+    Pkg.add(url="https://github.com/JuliaStellarDynamics/AstroBasis.jl.git")
+    Pkg.add(["Plots", "LaTeXStrings"])
+end
 
 ########################################
 # Importing the necessary libraries
@@ -45,7 +57,7 @@ end
 
 # Plot the curves
 println("Plotting ... ")
-labels = reshape(["n="*string(k) for k=1:nradial],(1,nradial)) #Need to be row
+labels = reshape(["n="*string(k) for k=0:nradial-1],(1,nradial)) # Needs to be a row
 plU=plot(tabx, transpose(tabU), title = "Potential basis elements: Clutton-Brock (1973)",label=labels)
 xlabel!(plU, L"$r / r_{\mathrm{b}}$")
 ylabel!(plU, L"$U^{\ell}_n (r)\quad \ell=$"*string(ltest))

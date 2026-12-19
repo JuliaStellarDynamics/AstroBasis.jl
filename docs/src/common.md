@@ -1,35 +1,36 @@
-# Functions common to all bases
+# Common interface
 
-To seamlessly allow for switching between different bases, the bases are all organised around common functions. 
+All the bases are organised around the same structure fields and functions, so that one can switch between bases seamlessly.
 
-## Common functions
+## Basis structure
 
-The common functions are detailed in `src/Basisdoc.jl`. Any instantiated basis will result in a structure, with attributes `name`, `dimension`, `lmax`, `nmax`, `rb` (the basis scale), and `G` (the gravitational constant; unity by default). The following functions are also defined:
+A basis is a structure, subtype of `AstroBasis.SphericalBasis` (3d) or `AstroBasis.RazorThinBasis` (2d), with (at least) the fields
+- `name`: basis name;
+- `lmax`: maximal harmonic (or azimuthal) number, ``0 \leq \ell \leq`` `lmax`;
+- `nradial`: number of radial elements, ``0 \leq n \leq`` `nradial-1`;
+- `G`: gravitational constant;
+- `rb`: basis scale radius;
+- `tabUl`, `tabDl`: arrays of length `nradial`, filled by [`tabUl!`](@ref) and [`tabDl!`](@ref).
 
-`getUln(basis,l,n,r)` will calculate the basis potential at location r for harmonic order l and radial order n.
+The harmonic and radial numbers start at 0: the element ``n`` is stored at index `n+1` of `tabUl` and `tabDl`.
 
-`getDln(basis,l,n,r)` will calculate the basis density at location r for harmonic order l and radial order n.
+To define your own basis, define such a structure and the methods of [`getUln`](@ref), [`getDln`](@ref), [`tabUl!`](@ref) and [`tabDl!`](@ref) for it (see the example notebook [`examples/test_AstroBasis.ipynb`](https://github.com/JuliaStellarDynamics/AstroBasis.jl/blob/main/examples/test_AstroBasis.ipynb)).
 
-Overloaded function `tabUl!(basis,l)` will fill the structure attribute `tabUl` table with radial potential values from the basis up to `nmax`.
-
-Overloaded function `tabDl!(basis,l)` will fill the structure attribute `tabUl` table with radial density values from the basis up to `nmax`.
-
-
-## Accessing potential functions
 ```@docs
-AstroBasis.getUln
+AstroBasis.dimension
+AstroBasis.getparameters
 ```
 
+## Potential elements
+
 ```@docs
+AstroBasis.getUln
 AstroBasis.tabUl!
 ```
 
-## Accessing density functions
+## Density elements
 
 ```@docs
 AstroBasis.getDln
-```
-
-```@docs
 AstroBasis.tabDl!
 ```

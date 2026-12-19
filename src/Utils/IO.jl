@@ -42,28 +42,6 @@ that are of type `String` or `Number`, ignoring arrays and other types.
 # Returns
 - A dictionary where the keys are the field names as strings and the values are the corresponding field values
   if they are of type `String` or `Number`.
-
-# Example
-```julia
-# Example basis type
-struct ExampleBasis <: SphericalBasis
-    name::String
-    lmax::Int64
-    nradial::Int64
-    G::Float64
-    rb::Float64
-    tabPrefU::Array{Float64,2}
-    tabPrefD::Array{Float64,2}
-    tabUl::Array{Float64,1}
-    tabDl::Array{Float64,1}
-end
-
-# Creating an instance of ExampleBasis
-basis_instance = ExampleBasis("Example", 10, 5, 1.0, 1.0, rand(10, 5), rand(10, 5), rand(10), rand(10))
-
-# Getting parameters
-params = getparameters(basis_instance)
-println(params)
 """
 function getparameters(basis::AB) where {AB <: AbstractAstroBasis}
 

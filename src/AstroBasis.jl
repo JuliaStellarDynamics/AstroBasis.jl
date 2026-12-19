@@ -4,6 +4,13 @@ using HDF5
 
 # define an abstract Basis type; define a function to get the dimension for each basis type
 abstract type AbstractAstroBasis end
+
+"""
+    dimension(basis)
+
+Dimension of the basis: 2 for razor-thin disc bases (subtypes of `RazorThinBasis`),
+3 for spherical bases (subtypes of `SphericalBasis`).
+"""
 dimension(basis::AbstractAstroBasis) = dimension(typeof(basis))
 
 

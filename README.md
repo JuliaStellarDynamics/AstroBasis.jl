@@ -2,96 +2,91 @@
 # AstroBasis.jl
 
 [![image](https://github.com/JuliaStellarDynamics/AstroBasis.jl/actions/workflows/documentation.yml/badge.svg?branch=main)](https://juliastellardynamics.github.io/AstroBasis.jl/)
-[![codecov](https://codecov.io/github/JuliaStellarDynamics/AstroBasis.jl/branch/main/graph/badge.svg?branch=main)](https://codecov.io/github/JuliaStellarDynamics/AstroBasis.jl?branch=main)
 [![image](https://img.shields.io/badge/docs-dev-blue.svg)](https://juliastellardynamics.github.io/AstroBasis.jl/dev/)
 [![image](https://github.com/JuliaStellarDynamics/AstroBasis.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/JuliaStellarDynamics/AstroBasis.jl/actions/workflows/CI.yml)
 [![image](https://img.shields.io/badge/julia-stable-blue)](https://github.com/JuliaStellarDynamics/AstroBasis.jl/actions/workflows/CI.yml)
-[![image](http://img.shields.io/badge/license-MIT-brightgreen.svg)](https://github.com/JuliaStellarDynamics/AstroBasis.jl/blob/LICENSE)
+[![codecov](https://codecov.io/github/JuliaStellarDynamics/AstroBasis.jl/branch/main/graph/badge.svg?branch=main)](https://codecov.io/github/JuliaStellarDynamics/AstroBasis.jl?branch=main)
+[![image](http://img.shields.io/badge/license-MIT-brightgreen.svg)](https://github.com/JuliaStellarDynamics/AstroBasis.jl/blob/main/LICENSE)
+[![DOI](https://img.shields.io/badge/DOI-10.1093%2Fmnras%2Fstae732-blue.svg)](https://doi.org/10.1093/mnras/stae732)
 
-`AstroBasis` is a package written in Julia to compute basis function evaluations, primarily for astronomical models.
+`AstroBasis` is a Julia package evaluating biorthogonal potential-density basis elements – for spherical systems and razor-thin discs – through a common interface. It is tailored for linear response computations.
 
 ---
-## Quick installation and use test
+## Installation
 
-Install Julia by following the instructions at [julialang.org/downloads/](https://julialang.org/downloads/).
-
-To invoke Julia in the Terminal, you need to make sure that the `julia` command-line program is in your `PATH`. 
-See [here](https://julialang.org/downloads/platform/#optional_add_julia_to_path) for detailed instructions.
-
-We will now proceed to the installation of the `AstroBasis` library.
-
-**Caution:** If you wish to exercise extra care to prevent any interference with other installed libraries (e.g., avoiding updates), please refer to the "Notes on working with environments" section below.
-
-Install the `AstroBasis` library by running
+[Install Julia](https://julialang.org/downloads/) (version 1.10 or later), then run
 ```
 julia -e 'using Pkg; Pkg.add(url="https://github.com/JuliaStellarDynamics/AstroBasis.jl.git")'
 ```
 
-An introduction example is given in `examples/test_AstroBasis.jl`. Download the file by running:
+---
+## Usage
+
+```julia
+using AstroBasis
+
+# Clutton-Brock (1973) spherical basis: harmonic numbers 0 ≤ l ≤ 2, 5 radial elements (0 ≤ n ≤ 4)
+basis = CB73Basis(lmax=2, nradial=5, G=1.0, rb=1.0)
+
+# Single elements
+l, n, r = 2, 3, 1.5
+U = getUln(basis, l, n, r)  # potential element U^l_n(r)
+D = getDln(basis, l, n, r)  # density element D^l_n(r)
+
+# All the radial elements at once (stored in basis.tabUl and basis.tabDl)
+tabUl!(basis, l, r)
+tabDl!(basis, l, r)
+```
+
+All the bases share this interface, so they can be swapped without changing the rest of the code. The library ships with
+- spherical bases: the Zhao (1996) family (`ZhaoBasis`), which includes the Clutton-Brock (1973) (`CB73Basis`) and Hernquist & Ostriker (1992) (`HernquistBasis`) bases;
+- razor-thin disc bases: Clutton-Brock (1972) (`CB72Basis`) and Kalnajs (1976) (`K76Basis`).
+
+See the [documentation](https://juliastellardynamics.github.io/AstroBasis.jl/) for the definitions, conventions and options of each basis.
+
+---
+## Examples
+
+An introduction example is given in `examples/test_AstroBasis.jl`. Run it from a clone of the repository
+```
+git clone https://github.com/JuliaStellarDynamics/AstroBasis.jl.git
+julia AstroBasis.jl/examples/test_AstroBasis.jl
+```
+or as a standalone file
 ```
 wget https://raw.githubusercontent.com/JuliaStellarDynamics/AstroBasis.jl/main/examples/test_AstroBasis.jl
-```
-Then run the code with the following commands
-```
 julia test_AstroBasis.jl
 ```
-
-This example will first install some required libraries (`Plots`, `LaTeXStrings`) and their dependencies. These installations might take up to 4 minutes.
-
-The resulting plot will be created in the same folder as the test code under the name `CluttonBrock73.png`.
+It sets up its own environment (with `Plots` and `LaTeXStrings`, the first run takes a few minutes), leaving your other environments untouched, and saves a plot of the Clutton-Brock (1973) potential elements next to the script.
 
 ![`Clutton-Brock (1973)`](examples/CluttonBrock73_original.png)
 
----
-### Note on working with environments
-
-By default, packages are added to the default environment at ~/.julia/environments/v1.#.
-It is however easy to create other, independent, projects.
-If you want to install the `AstroBasis` package in a different/test environment, first create a folder to host the environment files (Project.toml and Manifest.toml which will be created later on).
-Then, for every command line invoking Julia, use `julia --project=/path/to/my_env` instead of `julia` alone.
-
-*Note that packages will always be cloned in ~/.julia/packages but only accessible in your project's context.* 
-*A procedure to fully uninstall the package is described at the end of this readme.*
-
----
-### Interactive notebook
-
-If you prefer interactive Jupyter notebooks, you will need to install `IJulia` following these [instructions](https://github.com/JuliaLang/IJulia.jl).
-
-An interactive introduction example is given in [`examples/test_AstroBasis.ipynb`](examples/test_AstroBasis.ipynb).
-
----
-### Without installing Julia
-
-*If you do not want to install Julia but want to test the library, you can use this [Google colab notebook](https://colab.research.google.com/drive/1g5AD8zzwyqmufqVdYEzkdi5hdifu-z2S?usp=sharing).
-However, Google colab is not primarly made to run Julia code. 
-It will then need to be installed on the remote machine which can take a few minutes.
-This notebook is not maintained as a priority. We would recommand you install Julia on your machine to test the library locally.*
-
----
-## Documentation and usage
-
-To get more familiar with the content of the library and start and design your own use case, you may want to visit the [documentation](https://juliastellardynamics.github.io/AstroBasis.jl/).
+An interactive version is given in the notebook [`examples/test_AstroBasis.ipynb`](examples/test_AstroBasis.ipynb) (requires [`IJulia`](https://github.com/JuliaLang/IJulia.jl)).
 
 ---
 ## Uninstall
 
-First start by removing the package from the environment by running
 ```
-julia -e 'using Pkg; Pkg.rm("AstroBasis");'
+julia -e 'using Pkg; Pkg.rm("AstroBasis"); using Dates; Pkg.gc(collect_delay=Day(0))'
 ```
+If you ran the example as a standalone file, also remove its environment: `rm -r ~/.julia/environments/AstroBasisExamples`.
 
-Following the same syntax, you can also remove the `Plots` and `LaTeXString` packages installed for the example if you want to. 
+---
+## Citing
 
-If you worked in a test environment (that you do not want to keep) you can also simply erase the folder using `rm -r /path/to/my_env`.
-
-Then to fully erase the package (installed in ~/.julia), run
+If you use `AstroBasis` in your research, please cite [Petersen et al. (2024), MNRAS, 530, 4378](https://doi.org/10.1093/mnras/stae732), where the library is presented as part of the [`LinearResponse.jl`](https://github.com/JuliaStellarDynamics/LinearResponse.jl) framework:
+```bibtex
+@article{Petersen2024,
+    author = {Petersen, Michael S. and Roule, Mathieu and Fouvry, Jean-Baptiste and Pichon, Christophe and Tep, Kerwann},
+    title = {Predicting the linear response of self-gravitating stellar spheres and discs with LinearResponse.jl},
+    journal = {Monthly Notices of the Royal Astronomical Society},
+    volume = {530},
+    number = {4},
+    pages = {4378-4394},
+    year = {2024},
+    doi = {10.1093/mnras/stae732}
+}
 ```
-julia -e 'using Pkg; using Dates; Pkg.gc(collect_delay=Day(0));'
-```
-<sup><sub>*No need for the* `--project=/path/to/my_env` *option here !*</sub></sup>
-
-It will erase all the packages which are not known in any of your "active" (i.e., for which the Manifest.toml file is reachable) project/environments, in particular `AstroBasis`.
 
 ---
 ## Authors

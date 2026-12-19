@@ -1,100 +1,45 @@
-"""
-    Radial basis creation requisites
-
-- Substructure of the abstract type AbstractAstroBasis
-with the following attributes :
-    - name
-    - dimension
-    - lmax
-    - nradial
-    - rb
-    - G
-    - other usefull parameters
-
-    - tabUl
-    - tabDl
-    - other usefull arrays 
-
-@WARNING: mandatory fields → name, dimension, lmax, nradial, rb, G, tabUl, tabDl
-
-Abstract type :
-    struct MyBasisStruct <: AbstractAstroBasis
-         
-        myparameters...
-
-        myarrays...
-    end
-
-- Adapted following methods :
-    - structure constructor
-    - getUln
-    - getDln
-    - tabUl!
-    - tabDl!
+#####
+# Common functions of the bases
+#
+# A basis is a structure, subtype of SphericalBasis (3d) or RazorThinBasis (2d), with the
+# mandatory fields name, lmax, nradial, G, rb, tabUl and tabDl (see docs/src/common.md),
+# defining methods of the four functions below.
+#####
 
 """
+    getUln(basis, l, n, r)
 
+Potential basis element ``U^{\\ell}_n(r)``, for the harmonic (or azimuthal) number
+`0 ≤ l ≤ basis.lmax` and the radial number `0 ≤ n ≤ basis.nradial-1`, at radius `r`.
+"""
+function getUln end
 
 """
-    getUln(basis,l,n,r)
+    getDln(basis, l, n, r)
 
-Definition of the potential radial basis elements (l,n) at position r.
-
-@WARNING:: l=0 is index 1, n=0 is index 1.
+Density basis element ``D^{\\ell}_n(r)``, for the harmonic (or azimuthal) number
+`0 ≤ l ≤ basis.lmax` and the radial number `0 ≤ n ≤ basis.nradial-1`, at radius `r`.
 """
-function getUln(basis,l,n,r)
-    # ... [implementation sold separately] ...
-end
-
-
-"""
-    getDln(basis,l,n,r)
-
-Definition of the density radial basis elements (l,n) at position r.
-
-@WARNING:: l=0 is index 1, n=0 is index 1.
-"""
-function getDln(basis,l,n,r)
-    # ... [implementation sold separately] ...
-end
-
+function getDln end
 
 """
     tabUl!(basis, l, r)
 
-Compute the basis potential elements for a given basis structure.
+Fills `basis.tabUl` with the potential basis elements ``U^{\\ell}_n(r)`` at radius `r`,
+for the harmonic (or azimuthal) number `0 ≤ l ≤ basis.lmax` and all the radial numbers
+`0 ≤ n ≤ basis.nradial-1` (element `n` at index `n+1`).
 
-# Arguments
-- `basis`: The structure containing basis parameters and prefactors. This should be a subtype of `AbstractAstroBasis`.
-- `l::Int64`: The harmonic/azimuthal index.
-- `r::Float64`: The radial coordinate.
-
-# Description
-This function computes the basis elements for the provided structure. It updates the
-potential or density basis elements in-place within the given structure.
-
-# Implementation Details
-- The function initializes the recurrence relation for the adimensional subpart of the basis elements.
-- It then iterates through the radial basis numbers, updating the basis elements using a recurrence relation.
-- Finally, it multiplies the computed values by the appropriate prefactors.
-
-# Warning
-> l=0 is index 1, n=0 is index 1.
+Overwriting `basis.tabUl` avoids repeated memory allocations.
+"""
+function tabUl! end
 
 """
-function tabUl!(basis,l,r)
-    # ... [implementation sold separately] ...
-end
+    tabDl!(basis, l, r)
 
+Fills `basis.tabDl` with the density basis elements ``D^{\\ell}_n(r)`` at radius `r`,
+for the harmonic (or azimuthal) number `0 ≤ l ≤ basis.lmax` and all the radial numbers
+`0 ≤ n ≤ basis.nradial-1` (element `n` at index `n+1`).
+
+Overwriting `basis.tabDl` avoids repeated memory allocations.
 """
-    tabDl!(basis,l)
-
-Compute density table for a given l and r, and for 0 <= n <= nmax
-
-To avoid repeated memory allocations, this overwrites the 'basis.tabDl' table
-
-@WARNING:: l=0 is index 1, n=0 is index 1.
-"""
-function tabDl!(basis,l,r)
-    # ... [implementation sold separately] ...
-end
+function tabDl! end
